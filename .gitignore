@@ -1,0 +1,4 @@
+*.db
+*.db.bak
+media/*
+tmp/*
