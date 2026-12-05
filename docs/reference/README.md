@@ -80,7 +80,7 @@ Technical Reference of Hamartia database schema. Source of truth is [`sql/schema
 
 ## Diagram ER
 
-Assuming viewer use a dark theme (who uses light theme anyway? (I did, though it's adaptive))
+My sincere apology to 1% light theme user who currently read this
 
 ![Diagram ER Hamartia](erd_hamartia_v1.1.svg)
 

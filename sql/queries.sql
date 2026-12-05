@@ -58,3 +58,8 @@ SELECT evaluation.id, evaluation.segment_id, evaluation.excerpt
 FROM evaluation
 JOIN segment ON segment.id = evaluation.segment_id
 WHERE instr(segment.content, evaluation.excerpt) = 0;
+
+-- i always forgor
+UPDATE segment
+SET email = 'new@example.com'
+WHERE id = 42;

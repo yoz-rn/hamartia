@@ -474,11 +474,11 @@ diff hamartia.db.cols.txt fresh.db.cols.txt && echo "STRUKTUR KOLOM SAMA"
 diff hamartia.db.objs.txt fresh.db.objs.txt && echo "DAFTAR OBJEK SAMA"
 ```
 
-Kedua pesan `SAMA` harus muncul. Perbedaan pada urutan kolom biasanya berarti ada kolom yang ditambahkan lewat `ALTER TABLE ... ADD COLUMN` (kolom itu ada di akhir tabel), sedangkan di `schema.sql` ia ditulis di tengah. Pindahkan penulisannya agar sama, atau terima perbedaannya dan catat.
+Both `SAMA` messages should appear. A difference in column order usually means that a column has been added via `ALTER TABLE ... ADD COLUMN` (the column appears at the end of the table), whilst in `schema.sql` it is written in the middle. Either reorder the columns to match, or accept the difference and make a note of it.
 
-Perbandingan ini tidak memeriksa isi trigger, `CHECK`, dan constraint `UNIQUE`. Untuk itu, uji aturannya langsung (lihat Langkah 5 di resep 8).
+This comparison does not check the contents of triggers, `CHECK` constraints, or `UNIQUE` constraints. To do so, test the rules directly (see Step 5 in Recipe 8).
 
-Bersihkan berkas sementaranya:
+Clear the temporary files:
 
 ```bash
 rm -f fresh.db *.cols.txt *.objs.txt
