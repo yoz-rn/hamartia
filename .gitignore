@@ -2,3 +2,9 @@
 *.db.bak
 media/*
 tmp/*
+exports/*
+
+.venv/
+__pycache__/
+
+!media/klukai.jpg
