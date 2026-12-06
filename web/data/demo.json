@@ -1,0 +1,197 @@
+{
+  "format_version": 1,
+  "categories": [
+    {
+      "id": 1,
+      "name": "Abstract",
+      "question": "What was this about?",
+      "holds_subplots": false
+    },
+    {
+      "id": 2,
+      "name": "Orientation",
+      "question": "Who or what, when and where?",
+      "holds_subplots": false
+    },
+    {
+      "id": 3,
+      "name": "Complicating Action",
+      "question": "Then what happened?",
+      "holds_subplots": true
+    },
+    {
+      "id": 4,
+      "name": "Resolution",
+      "question": "What finally happened?",
+      "holds_subplots": false
+    },
+    {
+      "id": 5,
+      "name": "Coda",
+      "question": "How does it all end?",
+      "holds_subplots": false
+    }
+  ],
+  "evaluation_devices": [
+    {
+      "id": 1,
+      "name": "Intensifier"
+    },
+    {
+      "id": 2,
+      "name": "Negative"
+    },
+    {
+      "id": 3,
+      "name": "Modal verb"
+    },
+    {
+      "id": 4,
+      "name": "Repetition"
+    },
+    {
+      "id": 5,
+      "name": "Evaluative commentary"
+    },
+    {
+      "id": 6,
+      "name": "Embedded speech"
+    },
+    {
+      "id": 7,
+      "name": "Comparison with unrealised event"
+    }
+  ],
+  "arcs": [
+    {
+      "id": 1,
+      "title": "SD",
+      "position": 1,
+      "plots": [
+        {
+          "id": 1,
+          "title": "Sepeda yang hilang",
+          "position": 10,
+          "segments": [
+            {
+              "id": 1,
+              "category_id": 1,
+              "category": "Abstract",
+              "position": null,
+              "content": "Ada satu sore di kelas 3 SD yang tidak pernah saya lupakan.",
+              "evaluations": [
+                {
+                  "device": "Negative",
+                  "excerpt": "tidak pernah saya lupakan"
+                }
+              ],
+              "soundtracks": [],
+              "characters": [],
+              "images": []
+            },
+            {
+              "id": 2,
+              "category_id": 2,
+              "category": "Orientation",
+              "position": null,
+              "content": "Sepeda baru dari Ayah baru seminggu jadi milik saya, dan saya bermain bola di lapangan.",
+              "evaluations": [],
+              "soundtracks": [
+                {
+                  "title": "Lagu Contoh",
+                  "artist": "Artis Contoh",
+                  "association": "during"
+                }
+              ],
+              "characters": [],
+              "images": [
+                {
+                  "path": "media/sd/sepeda.jpg",
+                  "caption": "Foto contoh (berkas tidak disertakan)"
+                }
+              ]
+            },
+            {
+              "id": 3,
+              "category_id": 4,
+              "category": "Resolution",
+              "position": null,
+              "content": "Ibu Budi menyuruhnya mengembalikan sepeda, dan Ayah hanya menepuk bahu saya.",
+              "evaluations": [],
+              "soundtracks": [],
+              "characters": [
+                {
+                  "name": "Budi",
+                  "note": "anak tetangga"
+                }
+              ],
+              "images": []
+            },
+            {
+              "id": 4,
+              "category_id": 5,
+              "category": "Coda",
+              "position": null,
+              "content": "Sejak itu sepeda saya selalu dikunci.",
+              "evaluations": [],
+              "soundtracks": [],
+              "characters": [],
+              "images": []
+            }
+          ],
+          "subplots": [
+            {
+              "id": 1,
+              "title": "Mencari sepeda",
+              "segments": [
+                {
+                  "id": 5,
+                  "category_id": 3,
+                  "category": "Complicating Action",
+                  "position": 10,
+                  "content": "Saya bermain bola sampai lupa waktu.",
+                  "evaluations": [],
+                  "soundtracks": [],
+                  "characters": [],
+                  "images": []
+                },
+                {
+                  "id": 6,
+                  "category_id": 3,
+                  "category": "Complicating Action",
+                  "position": 20,
+                  "content": "Ketika menoleh, sepeda itu tidak ada lagi.",
+                  "evaluations": [
+                    {
+                      "device": "Negative",
+                      "excerpt": "tidak ada lagi"
+                    }
+                  ],
+                  "soundtracks": [],
+                  "characters": [],
+                  "images": []
+                },
+                {
+                  "id": 7,
+                  "category_id": 3,
+                  "category": "Complicating Action",
+                  "position": 30,
+                  "content": "Saya mencari, mencari, mencari ke seluruh kampung.",
+                  "evaluations": [
+                    {
+                      "device": "Repetition",
+                      "excerpt": "mencari, mencari, mencari"
+                    }
+                  ],
+                  "soundtracks": [],
+                  "characters": [],
+                  "images": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

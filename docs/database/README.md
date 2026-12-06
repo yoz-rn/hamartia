@@ -213,7 +213,7 @@ The repository contains only **schemas and fictitious data**. Database files (`*
 
 ## What I learn
 
-Practice makes perfect, or whatever the f*ck Light of the World[tm] notebook say:
+Practice makes perfect, or whatever the f*ck Light of the World[^tm] notebook say:
 
 | Event | Evaluation |
 |---|---|

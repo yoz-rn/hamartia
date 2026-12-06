@@ -9,15 +9,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="hamartia")
     parser.add_argument(
     "--db", type=Path, default=db.DB_PATH,
-    help="berkas database yang dipakai (bawaan: hamartia.db di folder proyek)",
+    help="the database file (default: hamartia.db in root)",
 )
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("init", help="bangun database kosong dari sql/schema.sql dan sql/seed.sql")
-    sub.add_parser("show", help="tampilkan seluruh cerita sebagai pohon teks")
-    sub.add_parser("check", help="periksa integritas dan konsistensi data")
+    sub.add_parser("init", help="inititate an empty database complete with schema and seed")
+    sub.add_parser("show", help="view a complete story in tree-formatted text")
+    sub.add_parser("check", help="check data integrity and consistency")
 
-    p_export = sub.add_parser("export", help="ekspor seluruh cerita sebagai JSON")
-    p_export.add_argument("-o", "--output", type=Path, help="tulis ke berkas, bukan ke layar")
+    p_export = sub.add_parser("export", help="export story in JSON")
+    p_export.add_argument("-o", "--output", type=Path, help="write to file instead of screen")
 
     args = parser.parse_args()
 

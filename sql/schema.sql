@@ -56,11 +56,11 @@ WHERE plot_id IS NOT NULL;
 CREATE TRIGGER segment_check_insert
 BEFORE INSERT ON segment
 BEGIN
-  SELECT RAISE(ABORT, 'Kategori ini harus berada di subplot')
+  SELECT RAISE(ABORT, 'This category must exist in a subplot')
   WHERE (SELECT holds_subplots FROM labov_category WHERE id = NEW.category_id) = 1
     AND NEW.subplot_id IS NULL;
 
-  SELECT RAISE(ABORT, 'Kategori ini harus berada di plot')
+  SELECT RAISE(ABORT, 'This category must exist in a plot')
   WHERE (SELECT holds_subplots FROM labov_category WHERE id = NEW.category_id) = 0
     AND NEW.plot_id IS NULL;
 END;
@@ -68,12 +68,12 @@ END;
 CREATE TRIGGER segment_check_update
 BEFORE UPDATE OF category_id, plot_id, subplot_id ON segment
 BEGIN
-  SELECT RAISE(ABORT, 'Complicating Action harus berada di subplot')
+  SELECT RAISE(ABORT, 'Complicating Action must be in subplot')
   WHERE (SELECT name FROM labov_category WHERE id = NEW.category_id)
           = 'Complicating Action'
     AND NEW.subplot_id IS NULL;
 
-  SELECT RAISE(ABORT, 'Kategori selain Complicating Action harus berada di plot')
+  SELECT RAISE(ABORT, 'All category except Complicating Action must be in a plot')
   WHERE (SELECT name FROM labov_category WHERE id = NEW.category_id)
           <> 'Complicating Action'
     AND NEW.plot_id IS NULL;
@@ -98,14 +98,14 @@ CREATE INDEX idx_evaluation_device  ON evaluation (device_id);
 CREATE TRIGGER evaluation_excerpt_insert
 BEFORE INSERT ON evaluation
 BEGIN
-  SELECT RAISE(ABORT, 'excerpt tidak ditemukan di content segmen')
+  SELECT RAISE(ABORT, 'excerpt not found in content segment')
   WHERE instr((SELECT content FROM segment WHERE id = NEW.segment_id), NEW.excerpt) = 0;
 END;
 
 CREATE TRIGGER evaluation_excerpt_update
 BEFORE UPDATE OF segment_id, excerpt ON evaluation
 BEGIN
-  SELECT RAISE(ABORT, 'excerpt tidak ditemukan di content segmen')
+  SELECT RAISE(ABORT, 'excerpt not found in content segment')
   WHERE instr((SELECT content FROM segment WHERE id = NEW.segment_id), NEW.excerpt) = 0;
 END;
 

@@ -1,0 +1,7 @@
+body { font-family: sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+.segment { margin: 0.75rem 0; }
+.category { margin: 0; font-size: 0.8rem; text-transform: uppercase; color: #666; }
+.content { margin: 0.25rem 0; }
+mark.evaluation { background: #ffe9a8; }
+.annotations { margin: 0.25rem 0; padding-left: 1.25rem; font-size: 0.9rem; color: #444; }
+.error { color: #b00020; }
