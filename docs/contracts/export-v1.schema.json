@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hamartia export, format versi 1",
+  "description": "Kontrak data antara perintah `hamartia export` (penyedia) dan penampil web (konsumen). Skema ini sengaja tidak melarang kunci tambahan: penambahan kunci opsional tidak menaikkan versi.",
+  "type": "object",
+  "required": ["format_version", "categories", "evaluation_devices", "arcs"],
+  "properties": {
+    "format_version": { "const": 1 },
+    "categories": { "type": "array", "items": { "$ref": "#/$defs/category" } },
+    "evaluation_devices": { "type": "array", "items": { "$ref": "#/$defs/device" } },
+    "arcs": { "type": "array", "items": { "$ref": "#/$defs/arc" } }
+  },
+  "$defs": {
+    "id": { "type": "integer", "minimum": 1 },
+    "text": { "type": "string", "minLength": 1 },
+    "nullableText": { "type": ["string", "null"] },
+    "category": {
+      "type": "object",
+      "required": ["id", "name", "question", "holds_subplots"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "question": { "$ref": "#/$defs/text" },
+        "holds_subplots": { "type": "boolean" }
+      }
+    },
+    "device": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" }
+      }
+    },
+    "arc": {
+      "type": "object",
+      "required": ["id", "title", "position", "plots"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/text" },
+        "position": { "type": "integer" },
+        "plots": { "type": "array", "items": { "$ref": "#/$defs/plot" } }
+      }
+    },
+    "plot": {
+      "type": "object",
+      "required": ["id", "title", "position", "segments", "subplots"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/text" },
+        "position": { "type": "integer" },
+        "segments": { "type": "array", "items": { "$ref": "#/$defs/segment" } },
+        "subplots": { "type": "array", "items": { "$ref": "#/$defs/subplot" } }
+      }
+    },
+    "subplot": {
+      "type": "object",
+      "required": ["id", "title", "segments"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/text" },
+        "segments": { "type": "array", "items": { "$ref": "#/$defs/segment" } }
+      }
+    },
+    "segment": {
+      "type": "object",
+      "required": [
+        "id", "category_id", "category", "position", "content",
+        "evaluations", "soundtracks", "characters", "images"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "category_id": { "$ref": "#/$defs/id" },
+        "category": { "$ref": "#/$defs/text" },
+        "position": { "type": ["integer", "null"] },
+        "content": { "$ref": "#/$defs/text" },
+        "evaluations": { "type": "array", "items": { "$ref": "#/$defs/evaluation" } },
+        "soundtracks": { "type": "array", "items": { "$ref": "#/$defs/soundtrack" } },
+        "characters": { "type": "array", "items": { "$ref": "#/$defs/character" } },
+        "images": { "type": "array", "items": { "$ref": "#/$defs/image" } }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "required": ["device", "excerpt"],
+      "properties": {
+        "device": { "$ref": "#/$defs/text" },
+        "excerpt": { "$ref": "#/$defs/text" }
+      }
+    },
+    "soundtrack": {
+      "type": "object",
+      "required": ["title", "artist", "association"],
+      "properties": {
+        "title": { "$ref": "#/$defs/text" },
+        "artist": { "$ref": "#/$defs/text" },
+        "association": { "enum": ["during", "later"] }
+      }
+    },
+    "character": {
+      "type": "object",
+      "required": ["name", "note"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "note": { "$ref": "#/$defs/nullableText" }
+      }
+    },
+    "image": {
+      "type": "object",
+      "required": ["path", "caption"],
+      "properties": {
+        "path": { "type": "string", "pattern": "^media/" },
+        "caption": { "$ref": "#/$defs/nullableText" }
+      }
+    }
+  }
+}

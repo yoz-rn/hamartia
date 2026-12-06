@@ -13,7 +13,7 @@ SQL_DIR = ROOT / "sql"
 
 def connect(path: Path = DB_PATH, *, create: bool = False) -> sqlite3.Connection:
     if not create and not Path(path).exists():
-        raise FileNotFoundError(f"{path} tidak ditemukan. Jalankan: python3 -m hamartia init")
+        raise FileNotFoundError(f"{path} not found. Run: python3 -m hamartia init")
     con = sqlite3.connect(path)
 
     # PRAGMA foreign_keys = ON is included within the connect() statement because this setting applies per connection.
@@ -28,7 +28,7 @@ def connect(path: Path = DB_PATH, *, create: bool = False) -> sqlite3.Connection
 def init_db(path: Path = DB_PATH) -> None:
     con = connect(path, create=True)
     if path.exists():
-        raise FileExistsError(f"{path} sudah ada. Hapus dulu bila ingin membangun ulang.")
+        raise FileExistsError(f"{path} exists. Delete it to rebuild.")
     
     # executescript runs the entire contents of the SQL file and stops at the first error, just like -bail. 
     # The order is schema.sql first, followed by seed.sql.
